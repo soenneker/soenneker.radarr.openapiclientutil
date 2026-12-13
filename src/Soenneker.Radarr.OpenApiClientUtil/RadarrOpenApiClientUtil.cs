@@ -19,9 +19,10 @@ public sealed class RadarrOpenApiClientUtil : IRadarrOpenApiClientUtil
 
     public RadarrOpenApiClientUtil(IRadarrOpenApiHttpClient httpClientUtil, IConfiguration _)
     {
-        _client = new AsyncSingleton<RadarrOpenApiClient>(async token =>
+        _client = new AsyncSingleton<RadarrOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IRadarrOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
             {
