@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Radarr.HttpClients" Version="11.0.223" />
+        <PackageReference Include="Soenneker.Radarr.HttpClients" Version="11.0.225" />
         <PackageReference Include="Soenneker.Radarr.OpenApiClient" Version="11.0.84" />
     </ItemGroup>
 </Project>
