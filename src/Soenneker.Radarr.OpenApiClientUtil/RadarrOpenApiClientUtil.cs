@@ -15,6 +15,7 @@ namespace Soenneker.Radarr.OpenApiClientUtil;
 /// <inheritdoc cref="IRadarrOpenApiClientUtil" />
 public sealed class RadarrOpenApiClientUtil : IRadarrOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<RadarrOpenApiClient> _client;
 
     public RadarrOpenApiClientUtil(IRadarrOpenApiHttpClient httpClientUtil, IConfiguration _)
@@ -24,7 +25,7 @@ public sealed class RadarrOpenApiClientUtil : IRadarrOpenApiClientUtil
             var clientProvider = (IRadarrOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient)
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient)
             {
                 BaseUrl = httpClient.BaseAddress!.ToString().TrimEnd('/')
             };
